@@ -1,0 +1,8 @@
+Django>=4.2,<5.0
+openpyxl
+nltk
+scikit-learn
+pandas
+wordcloud
+xlwt
+numpy

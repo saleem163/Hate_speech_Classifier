@@ -1,0 +1,354 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hate Classify | Sign in</title>
+    <style>
+        :root {
+            --ink: #172033;
+            --muted: #687386;
+            --primary: #6757d9;
+            --primary-dark: #5142c2;
+            --surface: rgba(255, 255, 255, .94);
+            --line: #dde3ee;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .login-shell {
+            width: min(1080px, 100%);
+            min-height: 660px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid #dfe5ef;
+            border-radius: 28px;
+            background: var(--surface);
+            box-shadow: 0 24px 65px rgba(36, 45, 75, .13);
+        }
+
+        .story-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 660px;
+            padding: 48px;
+            overflow: hidden;
+            color: white;
+            background: linear-gradient(145deg, #242b54 0%, #6757d9 100%);
+        }
+
+        .story-panel::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -90px;
+            bottom: -90px;
+            border: 44px solid rgba(255, 255, 255, .11);
+            border-radius: 50%;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .16);
+        }
+
+        .story-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 430px;
+        }
+
+        .eyebrow {
+            margin: 0 0 16px;
+            color: #ddd9ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: clamp(34px, 4vw, 48px);
+            line-height: 1.08;
+            letter-spacing: -.04em;
+        }
+
+        .story-copy > p:last-child {
+            margin: 0;
+            color: rgba(255, 255, 255, .88);
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .feature-row {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 18px;
+            color: rgba(255, 255, 255, .9);
+            font-size: 12px;
+        }
+
+        .feature-row span::before {
+            content: "✓";
+            margin-right: 7px;
+            color: #9ff0e8;
+            font-weight: 700;
+        }
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 54px;
+        }
+
+        .form-wrap { width: 100%; max-width: 390px; }
+
+        .form-wrap h2 {
+            margin: 0 0 8px;
+            font-family: "Manrope", sans-serif;
+            font-size: 30px;
+            letter-spacing: -.03em;
+        }
+
+        .subtitle {
+            margin: 0 0 30px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .field { margin-bottom: 18px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap svg {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            width: 19px;
+            height: 19px;
+            transform: translateY(-50%);
+            color: #8791a5;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px 0 46px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            outline: none;
+            color: var(--ink);
+            background: #ffffff;
+            font: inherit;
+            transition: border-color .2s, box-shadow .2s, background .2s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(103, 87, 217, .12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 52px;
+            margin-top: 8px;
+            border: 0;
+            border-radius: 12px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            box-shadow: 0 12px 26px rgba(103, 87, 217, .28);
+            cursor: pointer;
+            font: 700 14px Arial, Helvetica, sans-serif;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 32px rgba(103, 87, 217, .34);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 26px 0 22px;
+            color: #98a1b2;
+            font-size: 13px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--line);
+        }
+
+        .alt-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .alt-actions a {
+            display: grid;
+            place-items: center;
+            min-height: 46px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            color: #39435a;
+            background: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            transition: border-color .2s, color .2s, background .2s;
+        }
+
+        .alt-actions a:hover {
+            border-color: #bdb5ef;
+            color: var(--primary-dark);
+            background: #f7f5ff;
+        }
+
+        .error {
+            margin: -12px 0 18px;
+            padding: 11px 13px;
+            border: 1px solid #ffd1d1;
+            border-radius: 10px;
+            color: #a52b2b;
+            background: #fff3f3;
+            font-size: 13px;
+        }
+
+        @media (max-width: 820px) {
+            body { padding: 20px 14px; }
+            .login-shell { grid-template-columns: 1fr; max-width: 520px; }
+            .story-panel { min-height: 330px; padding: 34px; }
+            .feature-row { display: none; }
+            .story-copy > p:last-child { max-width: 390px; }
+            .form-panel { padding: 40px 28px 44px; }
+        }
+
+        @media (max-width: 480px) {
+            .story-panel { min-height: 290px; padding: 28px; }
+            h1 { font-size: 34px; }
+            .form-panel { padding: 34px 22px 38px; }
+            .alt-actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-shell">
+        <section class="story-panel">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">HC</span>
+                Hate Classify
+            </div>
+
+            <div class="story-copy">
+                <p class="eyebrow">Safe digital conversations</p>
+                <h1>Identify harmful language with confidence.</h1>
+                <p>Use intelligent text classification to understand and detect hate speech across social media content.</p>
+            </div>
+
+            <div class="feature-row">
+                <span>Fast analysis</span>
+                <span>Clear insights</span>
+                <span>Secure access</span>
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-wrap">
+                <h2>Welcome back</h2>
+                <p class="subtitle">Sign in to continue to your Hate Classify workspace.</p>
+
+                {% if login_error %}
+                    <div class="error" role="alert">Invalid username or password. Please try again.</div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+                            </svg>
+                            <input id="username" type="text" name="username" placeholder="Enter your username" autocomplete="username" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                            <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" name="submit1" class="submit-btn">Sign in</button>
+                </form>
+
+                <div class="divider">or continue as</div>
+                <div class="alt-actions">
+                    <a href="{% url 'serviceproviderlogin' %}">Service provider</a>
+                    <a href="{% url 'Register1' %}">Create an account</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+<style>
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+        margin-bottom: 26px; }
+    .page-heading h1 { margin: 0 0 7px; color: #192239; font-size: 28px; letter-spacing: -.02em; }
+    .page-heading p { margin: 0; color: #6c768a; font-size: 14px; line-height: 1.55; }
+    .status-pill { flex: 0 0 auto; padding: 9px 12px; border: 1px solid #d9def0; border-radius: 999px;
+        color: #5142c2; background: #f5f3ff; font-size: 12px; font-weight: 700; }
+    .analysis-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; }
+    .panel { border: 1px solid #e0e5ef; border-radius: 16px; background: #fff;
+        box-shadow: 0 10px 30px rgba(38,48,78,.07); }
+    .panel-header { padding: 22px 24px; border-bottom: 1px solid #e8ecf3; }
+    .panel-header h2 { margin: 0 0 5px; font-size: 17px; }
+    .panel-header p { margin: 0; color: #737d91; font-size: 13px; }
+    .panel-body { padding: 24px; }
+    textarea { width: 100%; min-height: 210px; resize: vertical; line-height: 1.65; }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        margin-top: 18px; }
+    .hint { color: #7b8496; font-size: 12px; }
+    .analyze-btn { min-width: 150px; height: 48px; }
+    .result-panel { height: fit-content; }
+    .result-empty { padding: 34px 24px; text-align: center; }
+    .result-icon { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto 16px;
+        border-radius: 16px; color: #6757d9; background: #f1efff; font-size: 22px; font-weight: 700; }
+    .result-empty h3 { margin: 0 0 8px; font-size: 16px; }
+    .result-empty p { margin: 0; color: #747e91; font-size: 13px; line-height: 1.55; }
+    .result-content { padding: 26px 24px; }
+    .result-label { margin: 0 0 10px; color: #737d91; font-size: 12px; font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase; }
+    .result-value { padding: 18px; border: 1px solid #d9d3fa; border-radius: 12px;
+        color: #3f329f; background: #f7f5ff; font-size: 18px; font-weight: 700; word-break: break-word; }
+    .result-note { margin: 14px 0 0; color: #747e91; font-size: 12px; line-height: 1.55; }
+    @media (max-width: 980px) {
+        .analysis-grid { grid-template-columns: 1fr; }
+        .result-panel { max-width: none; }
+    }
+    @media (max-width: 600px) {
+        .page-heading { align-items: flex-start; flex-direction: column; }
+        .form-footer { align-items: stretch; flex-direction: column; }
+        .analyze-btn { width: 100%; }
+    }
+</style>
+
+<section class="page-heading">
+    <div>
+        <h1>Tweet classification</h1>
+        <p>Enter a social media message to analyze its classification using the trained model.</p>
+    </div>
+    <span class="status-pill">Model ready</span>
+</section>
+
+<div class="analysis-grid">
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Analyze text</h2>
+            <p>Paste or type the tweet you want to classify.</p>
+        </div>
+        <div class="panel-body">
+            <form method="post">
+                {% csrf_token %}
+                <label for="Tweet_Message" style="display:block;margin-bottom:8px;font-size:13px;font-weight:700;">Tweet message</label>
+                <textarea id="Tweet_Message" name="Tweet_Message" placeholder="Enter the tweet message here..." required>{{ request.POST.Tweet_Message }}</textarea>
+                <div class="form-footer">
+                    <span class="hint">The analysis is generated from the trained classification model.</span>
+                    <button type="submit" name="submit" class="analyze-btn">Analyze tweet</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <aside class="panel result-panel">
+        <div class="panel-header">
+            <h2>Classification result</h2>
+            <p>Model output appears below.</p>
+        </div>
+        {% if objs %}
+            <div class="result-content">
+                <p class="result-label">Predicted type</p>
+                <div class="result-value">{{ objs }}</div>
+                <p class="result-note">Use this result as a model-assisted classification and review it in context.</p>
+            </div>
+        {% else %}
+            <div class="result-empty">
+                <div class="result-icon">AI</div>
+                <h3>Awaiting analysis</h3>
+                <p>Submit a tweet message to view its predicted classification type.</p>
+            </div>
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}
